@@ -1,0 +1,64 @@
+{
+  "appInfo" : {
+    "build" : "251.28293.22",
+    "buildDate" : "2025-08-27T05:05:00Z[UTC]",
+    "productCode" : "IC",
+    "generated" : "2025-09-20T07:04:15.616748Z",
+    "os" : "macOS 15.2",
+    "runtime" : "JetBrains s.r.o. 21.0.8 21.0.8+9-b895.146"
+  },
+  "runtimeInfo" : {
+    "maxMemory" : 2147483648,
+    "numberOfProcessors" : 8,
+    "maxNumberOfIndexingThreads" : 7,
+    "maxSizeOfFileForIntelliSense" : 2560000,
+    "maxSizeOfFileForContentLoading" : 20971520
+  },
+  "type" : "Scanning",
+  "projectIndexingActivityHistory" : {
+    "projectName" : "untitled1",
+    "times" : {
+      "scanningReason" : "changes in: \"JDK homebrew-17 /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home\"",
+      "scanningType" : "PARTIAL",
+      "scanningId" : 1,
+      "creatingIteratorsTime" : 0,
+      "concurrentHandlingWallTimeWithoutPauses" : 0,
+      "concurrentHandlingWallTimeWithPauses" : 0,
+      "concurrentHandlingSumOfThreadTimesWithPauses" : 745202291,
+      "concurrentIterationAndScannersApplicationSumOfThreadTimesWithPauses" : 81012208,
+      "concurrentFileCheckSumOfThreadTimesWithPauses" : 664024250,
+      "delayedPushPropertiesStageTime" : 0,
+      "indexExtensionsTime" : 0,
+      "dumbWallTimeWithPauses" : 0,
+      "dumbWallTimeWithoutPauses" : 0,
+      "updatingStart" : "2025-09-20T07:04:14.751568Z",
+      "updatingEnd" : "2025-09-20T07:04:15.615657125Z",
+      "totalWallTimeWithPauses" : 864089125,
+      "wallTimeOnPause" : 345000,
+      "isCancelled" : false,
+      "totalWallTimeWithoutPauses" : 863744125
+    },
+    "fileCount" : {
+      "numberOfFileProviders" : 1,
+      "numberOfScannedFiles" : 42692,
+      "numberOfFilesIndexedByInfrastructureExtensionsDuringScan" : 0,
+      "numberOfFilesScheduledForIndexingAfterScan" : 0
+    },
+    "scanningStatistics" : [ {
+      "providerName" : "JDK homebrew-17 /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home",
+      "numberOfScannedFiles" : 42692,
+      "numberOfSkippedFiles" : 0,
+      "numberOfFilesForIndexing" : 0,
+      "numberOfFilesFullyIndexedByInfrastructureExtensions" : 0,
+      "filesFullyIndexedByInfrastructureExtensions" : [ ],
+      "statusTime" : 636030923,
+      "totalOneThreadTimeWithPauses" : 745202291,
+      "iterationAndScannersApplicationTime" : 81012208,
+      "filesCheckTime" : 664024250,
+      "timeProcessingUpToDateFiles" : 0,
+      "timeUpdatingContentLessIndexes" : 0,
+      "timeIndexingWithoutContentViaInfrastructureExtension" : 0,
+      "roots" : [ ]
+    } ]
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.jetbrains.plugins.template.MyPluginTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-09-20T07:34:59.292Z" hostname="Garys-Mac-mini.local" time="3.154">
+  <properties/>
+  <testcase name="testXMLFile" classname="org.jetbrains.plugins.template.MyPluginTest" time="2.751"/>
+  <testcase name="testProjectService" classname="org.jetbrains.plugins.template.MyPluginTest" time="0.06"/>
+  <testcase name="testRename" classname="org.jetbrains.plugins.template.MyPluginTest" time="0.343"/>
+  <system-out><![CDATA[Test log file: /Users/gary/D-Drive/AI-ppm/intellij-platform-plugin-template/build/idea-sandbox/IC-2025.1.5/log-test/idea.log
+]]></system-out>
+  <system-err><![CDATA[Configuration file for j.u.l.LogManager does not exist: /Users/gary/.gradle/caches/9.0.0/transforms/ef193b2f8cf57d8aa6c130e7941e2361/transformed/ideaIC-2025.1.5-aarch64/test-log.properties
+[   1812]   WARN - #o.j.p.t.s.MyProjectActivity - Don't forget to remove all non-needed sample code files with their corresponding registration entries in `plugin.xml`.
+[   2815]   WARN - #o.j.p.t.s.MyProjectService - Don't forget to remove all non-needed sample code files with their corresponding registration entries in `plugin.xml`.
+]]></system-err>
+</testsuite>

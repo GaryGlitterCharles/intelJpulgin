@@ -1,0 +1,26 @@
+{
+  "pageCacheStats" : {
+    "cachedChannelsStatistics" : {
+      "hit" : 32,
+      "miss" : 0,
+      "load" : 102,
+      "capacity" : 400
+    },
+    "uncachedFileAccess" : 200,
+    "maxRegisteredFiles" : 538,
+    "maxCacheSizeInBytes" : 265306112,
+    "totalCachedSizeInBytes" : 0,
+    "pageHits" : 69,
+    "pageFastCacheHits" : 6494,
+    "pageLoadsAboveSizeThreshold" : 0,
+    "regularPageLoads" : 258,
+    "disposedBuffers" : 258,
+    "totalPageDisposalUs" : 569,
+    "totalPageLoadUs" : 354107,
+    "totalPagesLoaded" : 258,
+    "capacityInBytes" : 629145600
+  },
+  "indexStorageStats" : {
+    "indexStoragesStats" : { }
+  }
+}

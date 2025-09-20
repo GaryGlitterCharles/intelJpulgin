@@ -1,0 +1,28 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+  <idea-version since-build="251" />
+  <change-notes><![CDATA[<h3>Added</h3>
+
+<ul><li>Add <code>platformBundledModules</code> to <code>gradle.properties</code> along with <code>bundledModules()</code> helper to the Gradle build file</li></ul>
+
+<h3>Changed</h3>
+
+<ul><li>Dependencies - upgrade <code>org.jetbrains.intellij.platform</code> to <code>2.7.1</code></li></ul>
+
+<h3>Fixed</h3>
+
+<ul><li>GitHub: Fixed the missing <code>$RELEASE_NOTE </code> parent directory in the Release workflow</li></ul>]]></change-notes>
+  <description><![CDATA[<p><strong>IntelliJ Platform Plugin Template</strong> is a repository that provides a pure template to make it easier to create a new plugin project (check the <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template">Creating a repository from a template</a> article).</p>
+
+<p>The main goal of this template is to speed up the setup phase of plugin development for both new and experienced developers by preconfiguring the project scaffold and CI, linking to the proper documentation pages, and keeping everything organized.</p>]]></description>
+  <version>2.3.1</version>
+  <id>org.jetbrains.plugins.template</id>
+  <name>IntelliJ Platform Plugin Template</name>
+  <vendor>JetBrains</vendor>
+  <depends>com.intellij.modules.platform</depends>
+  <resource-bundle>messages.MyBundle</resource-bundle>
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow factoryClass="org.jetbrains.plugins.template.toolWindow.MyToolWindowFactory" id="MyToolWindow" />
+    <postStartupActivity implementation="org.jetbrains.plugins.template.startup.MyProjectActivity" />
+  </extensions>
+</idea-plugin>
