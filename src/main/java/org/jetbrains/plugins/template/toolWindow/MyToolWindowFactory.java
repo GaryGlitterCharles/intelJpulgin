@@ -18,6 +18,13 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.net.URI;
+import java.time.Duration;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 
 public class MyToolWindowFactory implements ToolWindowFactory {
     private static final Logger LOG = Logger.getInstance(MyToolWindowFactory.class);
@@ -41,6 +48,11 @@ public class MyToolWindowFactory implements ToolWindowFactory {
         private final JBLabel statusLabel;
         private Timer debounceTimer;
         private boolean isProcessing = false;
+
+        // API Configuration - Updated for Beeceptor endpoint
+        private static final String API_ENDPOINT = "https://testggpo.free.beeceptor.com";
+        private static final String MODEL = "mistral";
+        private static final int TIMEOUT_SECONDS = 30;
 
         public PPMCopilotToolWindow(Project project) {
             this.project = project;
@@ -169,8 +181,7 @@ public class MyToolWindowFactory implements ToolWindowFactory {
                         String input = inputArea.getText().trim();
                         if (!input.isEmpty()) {
                             updateStatus("Processing...");
-                            // TODO: Connect to API endpoint
-                            simulateAPIResponse(input);
+                            callAPI(input);
                         } else {
                             outputArea.setText("");
                             updateStatus("Ready");
@@ -185,65 +196,66 @@ public class MyToolWindowFactory implements ToolWindowFactory {
             if (input.isEmpty()) return;
 
             updateStatus("Processing...");
-            // TODO: Connect to API endpoint
-            simulateAPIResponse(input);
+            callAPI(input);
         }
 
-        private void simulateAPIResponse(String input) {
-            // Simulate API call delay
-            Timer apiTimer = new Timer();
-            apiTimer.schedule(new TimerTask() {
-                @Override
-                public void run() {
+        private void callAPI(String input) {
+            // Run API call in background thread to avoid blocking UI
+            new Thread(() -> {
+                try {
+                    updateStatus("Connecting to API...");
+                    
+                    // Create HTTP client
+                    HttpClient client = HttpClient.newBuilder()
+                        .connectTimeout(Duration.ofSeconds(TIMEOUT_SECONDS))
+                        .build();
+                    
+                    // Prepare request body according to your API specification
+                    JsonObject requestBody = new JsonObject();
+                    requestBody.addProperty("model", MODEL);
+                    requestBody.addProperty("prompt", input);
+                    requestBody.addProperty("stream", false);
+                    
+                    // Create HTTP request
+                    HttpRequest request = HttpRequest.newBuilder()
+                        .uri(URI.create(API_ENDPOINT))
+                        .header("Content-Type", "application/json")
+                        .POST(HttpRequest.BodyPublishers.ofString(new Gson().toJson(requestBody)))
+                        .timeout(Duration.ofSeconds(60))
+                        .build();
+                    
+                    // Send request
+                    HttpResponse<String> response = client.send(request, 
+                        HttpResponse.BodyHandlers.ofString());
+                    
+                    // Process response
+                    if (response.statusCode() == 200) {
+                        String responseBody = response.body();
+                        
+                        // Update UI on EDT
+                        SwingUtilities.invokeLater(() -> {
+                            outputArea.setText(responseBody);
+                            updateStatus("Ready");
+                            isProcessing = false;
+                        });
+                    } else {
+                        // Handle error
+                        SwingUtilities.invokeLater(() -> {
+                            outputArea.setText("Error: API returned status " + response.statusCode() + "\nResponse: " + response.body());
+                            updateStatus("Error");
+                            isProcessing = false;
+                        });
+                    }
+                    
+                } catch (Exception e) {
+                    // Handle exceptions
                     SwingUtilities.invokeLater(() -> {
-                        // Simulate different responses based on input
-                        String response = generateMockResponse(input);
-                        outputArea.setText(response);
-                        updateStatus("Ready");
+                        outputArea.setText("Error: " + e.getMessage());
+                        updateStatus("Error");
                         isProcessing = false;
                     });
                 }
-            }, 1000);
-        }
-
-        private String generateMockResponse(String input) {
-            // Mock responses for demonstration
-            if (input.toLowerCase().contains("function") || input.toLowerCase().contains("def")) {
-                return "// Suggested function implementation:\n" +
-                       "function " + extractFunctionName(input) + "() {\n" +
-                       "    // TODO: Implement function logic\n" +
-                       "    return null;\n" +
-                       "}";
-            } else if (input.toLowerCase().contains("class")) {
-                return "// Suggested class structure:\n" +
-                       "public class " + extractClassName(input) + " {\n" +
-                       "    // TODO: Add class members\n" +
-                       "}";
-            } else if (input.toLowerCase().contains("loop") || input.toLowerCase().contains("for")) {
-                return "// Suggested loop:\n" +
-                       "for (int i = 0; i < length; i++) {\n" +
-                       "    // TODO: Add loop body\n" +
-                       "}";
-            } else {
-                return "// Suggestion for: \"" + input + "\"\n" +
-                       "// This is a mock response. Connect to your API endpoint to get real suggestions.";
-            }
-        }
-
-        private String extractFunctionName(String input) {
-            // Simple extraction logic
-            if (input.contains("function")) {
-                return "myFunction";
-            }
-            return "function";
-        }
-
-        private String extractClassName(String input) {
-            // Simple extraction logic
-            if (input.contains("class")) {
-                return "MyClass";
-            }
-            return "ClassName";
+            }).start();
         }
 
         private void updateStatus(String status) {

@@ -22,7 +22,7 @@
   <depends>com.intellij.modules.platform</depends>
   <resource-bundle>messages.MyBundle</resource-bundle>
   <extensions defaultExtensionNs="com.intellij">
-    <toolWindow factoryClass="org.jetbrains.plugins.template.toolWindow.MyToolWindowFactory" id="PPMCopilotToolWindow" anchor="bottom" icon="AllIcons.General.Lightbulb" displayName="PPM Copilot" canCloseContent="false" />
+    <toolWindow factoryClass="org.jetbrains.plugins.template.toolWindow.MyToolWindowFactory" id="PPMCopilot" anchor="bottom" icon="AllIcons.General.Web" displayName="PPM Copilot" canCloseContent="false" />
     <postStartupActivity implementation="org.jetbrains.plugins.template.startup.MyProjectActivity" />
   </extensions>
 </idea-plugin>

@@ -11,9 +11,9 @@
     <extensions defaultExtensionNs="com.intellij">
         <toolWindow 
             factoryClass="org.jetbrains.plugins.template.toolWindow.MyToolWindowFactory" 
-            id="PPMCopilotToolWindow"
+            id="PPMCopilot"
             anchor="bottom"
-            icon="AllIcons.General.Lightbulb"
+            icon="AllIcons.General.Web"
             displayName="PPM Copilot"
             canCloseContent="false"/>
         <postStartupActivity implementation="org.jetbrains.plugins.template.startup.MyProjectActivity" />
